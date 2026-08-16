@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>📄 AI Resume Analyser</h1>
+            <p>RAG-powered ATS Scorer & Feedback Generator</p>
+        </header>
+
+        <div class="split-layout">
+            <section class="glass-panel input-section">
+                <h2>New Analysis</h2>
+                <form id="analyze-form">
+                    <div class="form-group">
+                        <label for="jd-upload" class="upload-area" id="jd-upload-label" style="padding: 1.5rem 1rem; margin-bottom: 1rem;">
+                            <div class="upload-icon" style="font-size: 1.5rem;">↑</div>
+                            <span id="jd-file-name">Optional: Upload JD (PDF/DOCX)</span>
+                        </label>
+                        <input type="file" id="jd-upload" accept=".pdf,.docx,.doc,.txt" hidden>
+                        
+                        <label for="job-desc">...Or Paste Job Description Text</label>
+                        <textarea id="job-desc" placeholder="Paste the full job description here..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resume-upload" class="upload-area" id="upload-label">
+                            <div class="upload-icon">↑</div>
+                            <span id="file-name">Click to Upload Resume (PDF/DOCX)</span>
+                        </label>
+                        <input type="file" id="resume-upload" accept=".pdf,.docx,.doc" required hidden>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="primary-btn">
+                        <span>Analyze Match</span>
+                        <div class="spinner" id="spinner"></div>
+                    </button>
+                </form>
+            </section>
+
+            <section class="glass-panel results-section" id="results-panel">
+                <div class="empty-state" id="empty-state">
+                    <p>Upload a resume and job description to see your deep AI analysis here.</p>
+                </div>
+                
+                <div class="results-content hidden" id="results-content">
+                    <div class="score-card">
+                        <h3>FINAL ATS SCORE</h3>
+                        <h1 id="ats-score">0%</h1>
+                        <p class="score-breakdown" id="score-breakdown">Semantic: 0% | Keyword: 0% | Skills: 0%</p>
+                    </div>
+
+                    <div class="skills-container">
+                        <div class="skill-box">
+                            <h4>🎯 Matched Skills</h4>
+                            <div class="badge-list" id="matched-skills"></div>
+                        </div>
+                        <div class="skill-box">
+                            <h4>❌ Missing Skills</h4>
+                            <div class="badge-list" id="missing-skills"></div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-container">
+                        <h4>🚨 Requirement Gaps</h4>
+                        <div id="gaps-list" class="feedback-list gap-list"></div>
+
+                        <h4 class="mt-4">🚧 Partial Matches (AI Feedback)</h4>
+                        <div id="partial-list" class="feedback-list partial-list"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
